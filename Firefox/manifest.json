@@ -1,0 +1,42 @@
+{
+  "name": "Daily_Drop",
+  "version": "3.0",
+  "manifest_version": 3,
+  "permissions": [
+    "activeTab",
+    "storage",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ],
+  "action": {
+    "default_popup": "sidepanel.html",
+    "default_icon": {
+      "128": "icon128.png"
+    }
+  },
+  "description": "Extract article metadata and create WordPress Daily Drop drafts.",
+  "icons": {
+    "128": "icon128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "daily-drop@capitoltechsolutions.com",
+      "strict_min_version": "115.0"
+    }
+  }
+}

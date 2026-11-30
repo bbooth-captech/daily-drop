@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="app">
+
+    <div class="header">
+      <div class="header-top">
+        <h1>Article Metadata</h1>
+        <button id="settings-toggle" class="icon-btn" title="WordPress Settings">⚙️</button>
+      </div>
+    </div>
+
+    <div id="metadata-section">
+      <div class="field-group">
+        <label for="title">Title</label>
+        <input type="text" id="title" placeholder="Article title" />
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label for="site_name">Site Name</label>
+          <input type="text" id="site_name" placeholder="Publisher / site name" />
+        </div>
+        <div class="field-group">
+          <label for="author">Author</label>
+          <input type="text" id="author" placeholder="Author" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="url">Article URL</label>
+        <input type="text" id="url" placeholder="https://..." />
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label for="published_date">Published</label>
+          <input type="text" id="published_date" placeholder="ISO date" />
+        </div>
+        <div class="field-group">
+          <label for="modified_date">Modified</label>
+          <input type="text" id="modified_date" placeholder="ISO date" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="summary">
+          Selected Text / Summary
+          <span class="hint">Select text on the page before opening</span>
+        </label>
+        <textarea id="summary" rows="5" placeholder="Highlight text on the article page to populate this…"></textarea>
+      </div>
+
+      <div class="button-row">
+        <button id="copy" class="btn btn-secondary">📋 Copy to Clipboard</button>
+        <button id="create-draft" class="btn btn-primary">🚀 Create Draft</button>
+      </div>
+
+      <div id="status" class="status hidden"></div>
+    </div>
+
+    <div id="settings-section" class="hidden">
+      <h2>WordPress Settings</h2>
+      <p class="settings-note">URL and Username are saved locally. Passwords are kept in memory and cleared when the browser closes.</p>
+
+      <div class="field-group">
+        <label for="wp-api-url">WordPress API URL</label>
+        <input type="text" id="wp-api-url" placeholder="https://yoursite.com/wp-json/wp/v2/daily-drop" />
+      </div>
+
+      <div class="field-group">
+        <label for="wp-username">Username / Email</label>
+        <input type="text" id="wp-username" placeholder="user@example.com" />
+      </div>
+
+      <div class="field-group">
+        <label for="wp-password">Application Password</label>
+        <div class="password-row">
+          <input type="password" id="wp-password" placeholder="xxxx xxxx xxxx xxxx xxxx xxxx" />
+          <button id="toggle-password" class="icon-btn" title="Show/hide password">👁️</button>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button id="save-settings" class="btn btn-primary">💾 Save Settings</button>
+        <button id="cancel-settings" class="btn btn-secondary">Cancel</button>
+      </div>
+      <div id="settings-status" class="status hidden"></div>
+    </div>
+
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
