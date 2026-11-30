@@ -1,0 +1,12 @@
+{
+  "addons": {
+    "daily-drop@capitoltechsolutions.com": {
+      "updates": [
+        {
+          "version": "3.0",
+          "update_link": "https://github.com/bbooth-captech/daily-drop/releases/download/v3.0/daily-drop.xpi"
+        }
+      ]
+    }
+  }
+}
