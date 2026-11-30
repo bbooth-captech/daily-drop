@@ -173,7 +173,15 @@ document.getElementById("create-draft").addEventListener("click", async () => {
 
       if (response && response.success) {
         const statusEl = document.getElementById("status");
-        statusEl.innerHTML = `✅ Draft created! ${response.link ? `<a href="${response.link}" target="_blank">View draft →</a>` : ""}`;
+        statusEl.textContent = "";
+        statusEl.append("✅ Draft created! ");
+        if (response.link) {
+          const link = document.createElement("a");
+          link.href = response.link;
+          link.target = "_blank";
+          link.textContent = "View draft →";
+          statusEl.append(link);
+        }
         statusEl.className = "status success";
         statusEl.classList.remove("hidden");
       } else {
